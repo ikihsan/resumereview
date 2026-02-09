@@ -3,7 +3,7 @@ import {
 	Injectable,
 	InternalServerErrorException,
 } from '@nestjs/common';
-import { fileTypeFromBuffer } from 'file-type';
+import { fromBuffer } from 'file-type';
 import mammoth from 'mammoth';
 import pdfParse from 'pdf-parse';
 import { ReviewResponse } from './dto/review-response.dto';
@@ -39,7 +39,7 @@ export class PdfService {
 			throw new BadRequestException('No file buffer provided');
 		}
 
-		const detected = await fileTypeFromBuffer(file.buffer);
+		const detected = await fromBuffer(file.buffer);
 		const mime = detected?.mime ?? file.mimetype;
 
 		if (mime?.includes('pdf')) {
